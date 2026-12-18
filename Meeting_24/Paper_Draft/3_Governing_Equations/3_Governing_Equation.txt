@@ -1,0 +1,47 @@
+- Generic Governing equation description for single type crowd
+
+- We have 
+
+- Hypothesis 1 (Speed Relation): Crowd's speed is solely determined by their behaviour characteristcs and the density of pedestrains surrounding them. Hughes (2002) suggested Greenshield (1973) that is made to model traffic flow relation for modelling the crowd. 
+- Assuming the local density at a point (x,y) in the domain is rho(x,y), rho_max is the jam density and v_max is the maximum speed, the speed of pedestrian, f(rho) at (x,y) can be given by:
+
+[ f(rho) = v_max * (1 - rho(x,y) / rho_max) ]
+
+- It is also important to note that Hughes (2009) recognises that there is no universally excepted expression to model speed. Huang aet al (2009) has used rho_max to be 10 ped/m2 and v_max to be 2 m/s, and the same is used in this work.
+
+- Hypothesis 2 (Directionality of velocity): This hypothesis introduced the concept to of potential that is a quantity that the crowd minimises. Minimization of Potential is what gives directionality to the crowd. Therefore the pedestrian travel perpendicular to constant potential contour to minimise it.
+
+u = f(rho) * -d(phi)/d(x), and 
+v = f(rho) * -d(phi)/d(y)
+
+- Hypothesis 3 (Potential and it's dependence on discomfort and speed):
+
+Potential depends on the position of destination, and the current density distribution. The destination gives boundary condition on the potential and the density distribution that is in turn speed and discomfort function will set the cost function inside the domain and this will specify the derivative of potential through out the domain.
+
+- Together they could be used to get the potential contour, that is used to direct the crowd to certain direction. Hughes describes the eikonla equation, but huang et al (2009) has proved some thing and made the equation as:
+
+1/mod(grad(phi(x,y)))) = c(rho,x,y)
+
+c(rho) = 1/f(rho) * g(rho)
+
+Hughes describes one kind of the cost function and huang describes some other kind of cost function and we have gone with the huang et al cost function. Using the hypothesis (2) and (3) we could say that pedestrian try to minimize the time it takes to reach the exit (inverse of speed) and discomfort they experience.
+
+
+
+- Hypothetsis 4 (Conservation of Pedestrains)
+
+
+- In the current model there are two intrinsic characteristics of crowd. They are it's speed relation, and it's discomfort function. We are using Greenshields (1973) to model the speed of pedestrian in the crowd. And according to it, the speed of the crowd at any point in space depends on the crowd's maximum jam density (rho_jam), maximum velocity (v_max), and the local density at that point (rho). According to Huang et al (2009), the discomfort function is given by the expression:
+
+[ g(rho) = k * rho ^ 2 ]
+
+- The Jam Density (rho_max) is the density at which a pedestrian in a crowd becomes immobile, due to congestion. Density higher than this could be considered to be dangerous for crowds to have. Regions and it's local density's proximity to jam density could be used to estimate the degree of congestion in the crowd. Maximum Velocity (v_max) is considered to be of pedestrian where density of crowd locally is almost equal to zero. 
+
+- Depending on the age, and the size of an average pedestrian in a crowd the values for Maximum velocity and Jam Density of crowd could be estimated. We have chosen the values to be that of Huang et al (2009), i.e.
+[ rho_jam = 10 ped/m2 ]
+and, 
+[ v_max = 2m/s ]
+
+- Discomfort function is the sensitivity of crowd to avoid region of higher congestion in exchange of higher elapse time. A lower discomfort function is where crowd will have to encounter a higher congestion before deciding to change their trajectory to choose paths with lesser congestion but higher travel time. analogously higher discomfort function could be interpreted. The phycological mindest and the reaction time could be modelled using the discomfort function.
+
+- The above mentioned characteristics (that is Speed Relation and Discomfort Function) and the destination of crowd is what determines the kind of crowd. As in hughes (2009) problem involving crowd with common destination and same characteristics is said to be single-crowd problem. If the problem involves crowds with different destinations or different characteristics or both is considered to be multi-crowd problem.

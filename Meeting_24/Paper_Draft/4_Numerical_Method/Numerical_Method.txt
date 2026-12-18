@@ -1,0 +1,53 @@
+- Numerical Methods:  This will be an overview of the algorithm and the basic structure of how all of it is designed. I must mention that the solver is used from the paper Huang et al (2009). I will also mention about the algorithm overview like which governing equation is solved using which method and then is what sequence. And how the boundary condition was not clear in the paper so we have tested our own boundary condition.
+
+- Fifth Order WENO Advection Scheme: This will be about the WENO Algorithm
+
+- Third Order WENO Fast Sweep Scheme: This will be about the Fast Sweep algorithm
+
+- Third order Rugga-Kutta TVD Time discretization: This is about that
+
+- Boundary Condition
+
+
+- Benchmark Problem: Huang et al (2009) had tried testing their algorithm against a hypothetical problem of Railway station. The problem involves a rectangular domain ABCD representing the top view of a typical railway station. Sides AB is the inflow boundary, i.e. the crowd enters through the boundary AB. Sides EF and GH are the exits. Sides BC and Ad are walls.
+
+- An obstacle PQRS is present at the center of the domain is direction along the walls, and slightly off centered to side AD along Y direction. And hence the obstacle is placed un-symmetric. 
+
+- The grid is divided into 100 cells in X and 50 in Y direction in the case of paper. This work also discretized the grid with same resolution. To test the convergence the solution is also tested for finer grid that is, 200 points in X and 100 points in Y.
+
+- There are no pedestrians in the domain at t = 0. Hence, the initial condition on density is imposed to be zero everywhere inside the domain i.e. rho(x,y) = 0 for (x,y)  belongs to omega. The boundary condition on the incoming crowd on side AB is given below:
+
+fx(0,y,t) = ...
+fy(0,y,t) = 0
+
+
+- The following Greenshield model is used to linearly relate speed and density:
+[ f(rho) = 2 * (1 - rho/10) ]- (1)
+- The following discomfort function is used:
+[ g(rho) = 0.002 * rho^2 ]- (2)
+
+- Hughes (2009) suggests the discomfort function to become unity at lower density and hence defined the cost function multiplicatively. But since Huang et al (2009) defined the discomfort function as (2) and hence they defined the cost function to be sum of walking time (inverse of speed) and discomfort.
+
+[ c(rho) = ... ]- (4)
+
+- The simulation is for total time equal to 300sec, and a CFL value of 0.5 is used. Huang et al (2009) provides a cross-section of density profile along X = 36m and Y = 33m at t = 120 sec, and the same used to validate the solver against it.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

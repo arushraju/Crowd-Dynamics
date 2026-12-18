@@ -1,0 +1,85 @@
+Numerical methods
+
+Overview
+
+The governing equations of Section 3 are solved with the algorithm of Huang et al. (2009). It has three components. The conservation law, Eq. (5), is discretised in space with a fifth-order finite-difference WENO scheme. The Eikonal equation, Eq. (4), which gives the potential φ, is solved at every stage with a third-order fast sweeping WENO method. Both are advanced in time with a third-order TVD Runge–Kutta scheme.
+
+The variables are stored on a uniform mesh of size h, and arranged so that every physical boundary lies midway between two mesh points. Each Euler forward step from the density rho^n at time level n proceeds as follows:
+
+1. Evaluate the cost c from the density, Eq. (3).
+2. Solve the Eikonal equation, Eq. (4), for the potential φ by fast sweeping.
+3. Evaluate the flux magnitude ‖F‖ = ρ f(ρ).
+4. Obtain the flux direction from ∇φ, Eq. (2), which gives F = −ρ f(ρ) ∇φ / ‖∇φ‖.
+5. Advance the density with the WENO discretisation of the conservation law, Eq. (5).
+
+The Runge–Kutta scheme is a convex combination of three such Euler steps, so steps 1 to 4 are repeated at every stage before reaching the next time step. Huang et al. (2009) describe their treatment of boundaries only briefly. The boundary conditions in this work were therefore tested independently, as described in the Boundary conditions subsection.
+
+
+Fifth-order WENO scheme for the conservation law
+
+[to be written]
+
+
+Third-order fast sweeping WENO method for the Eikonal equation
+
+[to be written]
+
+
+Third-order TVD Runge–Kutta time integration
+
+[to be written]
+
+
+Boundary conditions
+
+[to be written]
+
+
+Benchmark problem
+
+The solver is verified on the benchmark of Huang et al. (2009), a time-varying crowd flow on a railway platform with an obstacle. Using the same problem allows the computed density profiles to be compared directly with the published results.
+
+Geometry
+
+The domain Ω is a rectangle ABCD, the top view of a railway platform, 100 m long and 50 m wide. The crowd enters across the left side AB. It leaves through two exit gates, EF and GH, each 15 m wide, on the right side CD. The top and bottom sides, BC and DA, are walls, as are the parts of CD outside the two gates. A square obstacle PQRS stands in the platform; its position and dimensions are shown in Fig. X. The two exits are symmetric about the centre line y = 25 m, so the obstacle is the only source of asymmetry in the problem.
+
+With the origin at A and the x-axis along AD, the geometry is:
+
+Element     | Description                                    | Extent (m)
+Domain Ω    | Platform ABCD                                  | [0, 100] × [0, 50]
+Inflow Γi   | Side AB                                        | x = 0, 0 ≤ y ≤ 50
+Exit Γe     | Gate EF                                        | x = 100, 5 ≤ y ≤ 20
+Exit Γe     | Gate GH                                        | x = 100, 30 ≤ y ≤ 45
+Walls Γw    | BC, DA, remainder of CD, and obstacle boundary | –
+
+Discretisation
+
+Huang et al. (2009) use a uniform mesh of 100 cells in x and 50 cells in y, so the cell size is h = 1 m. The same resolution is used here. To test convergence, the solution is also computed on a finer mesh of 200 × 100 cells. On both meshes the exit edges and the obstacle boundary fall on cell faces, so the geometry is represented exactly.
+
+- Initial and inflow conditions: The platform is empty at t = 0, so
+
+[ \rho(x,y,0)=0, \qquad (x,y)\in\Omega ]
+
+The inflow demand across AB ramps up linearly to a peak, ramps back down linearly to zero, and then remains zero for the rest of the simulation, as follows:
+
+[ F_x(0,y,t)=q_{in}(t)=\begin{cases} t/12, & 0\le t\le 60 \\ 10-t/12, & 60< t\le 120 \\ 0, & 120< t\le 300 \end{cases} \qquad F_y(0,y,t)=0 \tag{22} ]
+
+for 0 < y < 50, with the demand in ped/(m·s). This corresponds to a total of 15,000 pedestrians entering the platform, 300 per metre of inlet width.
+
+Pedestrian model: The linear speed–density relation of Greenshields is used with the parameters of Huang et al. (2009):
+
+[ f(\rho)=2\left(1-\frac{\rho}{10}\right) \tag{23} ]
+
+The discomfort function is
+
+[ g(\rho)=0.002\,\rho^{2} \tag{24} ]
+
+Hughes (2002) takes the discomfort factor g to be unity at most densities and larger only at high densities, and defines the cost multiplicatively as (1/(f * g)). Huang et al. (2009) point out that a factor that increases with density lowers this cost, so pedestrians would perceive a denser crowd as moving faster, which is counter-intuitive. They therefore use a more general cost. In the benchmark, discomfort is defined as in Eq. (24), which vanishes in an empty domain, and the cost is the sum of the walking time per unit distance (the inverse of speed) and the discomfort, both expressed in time units:
+
+[ c(\rho)=\frac{1}{f(\rho)}+g(\rho)=\frac{1}{2\,(1-\rho/10)}+0.002\,\rho^{2} \tag{25} ]
+
+This cost function is used in the present work.
+
+Simulation settings and reference data
+
+The simulation runs for a total time of 300 s/ Huang et al. doesn't specify the CFL number and we have taken this to be 0.5. Huang et al. (2009) report the density along the vertical line x = 36 m and the horizontal line y = 33 m at t = 120 s, computed with their fifth-order WENO scheme on the 100 × 50 mesh. A first-order solution on a 400 × 200 mesh is shown alongside and is comparable. The solver is validated by comparing its density profiles along the same two lines at t = 120 s with the published curves.

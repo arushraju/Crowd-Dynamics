@@ -10598,6 +10598,105 @@ alpha = max(x_velocity(:)) * 1.0; % $gt--- To this
                         </section>
                     </details>
 
+                    <!--Meeting 24-->
+                    <details>
+                        <summary>Meeting 24</summary>
+                        <section class="intro-card">
+                            <p>In this meeting I aim to create the first draft of the research paper. Task that remains unfinished is <b>Noting down the observations from each of the results that are generated, re-attempt the simulation with the fifth order approximation, and then fianlly draft the paper with all the text and result presetn in bullet points.</b></p>
+
+
+                            <details>
+                                <summary>Attempt 5</summary>
+                                
+                                <p>
+                                    In this attempt to reproduce the results, I have made the following changes. I will not extrapolate the Y-flux. I have attached the image of the exact words presented in this paper (<a href="./Papers/High_order_computational_scheme_for_a_dynamic_continuum.pdf">High order computational scheme for a dynamic continuum model for bi-directional pedestrian flows</a>). <br>
+                                    <center><img src="./Meeting_24/Attempt_5/Fix_1.png" width="80%"></center><br>
+
+                                    And this is understandable. Since without this, I wasn't able to make the crowd move tangentially to the obstacle. I was initially assigning the first point inside the obstacle a value of 10<sup>12</sup>, which made the potential derivative align towards the direction away from the obstacle. And this was making the crowd move away from the obstacle, which could also be seen in the velocity contours of my previous attempts.<br><br>
+                                    
+
+                                    And to overcome this, I was using a one-sided stencil for calculating the derivative such that I do not need obstacle points to compute the potential derivative at the point in its vicinity. And as seen, this new paper has a solution to that. It says to assign the first point inside the obstacle a value equal to that at its vicinity (and this point will be outside the obstacle). This way, the crowd will have no motivation to move inwards or outwards of the obstacle boundary since they see no potential reduction in doing so. In other words, the potential derivative normal to the obstacle boundary will be zero, allowing the crowd to move tangentially along the obstacle boundary.<br>
+                                    <center><img src="./Meeting_24/Attempt_5/Fix_2.png" width="80%"></center><br>
+                                </p>
+
+                                <p>
+                                    I have noticed some density spikes, and I thought they were because of using the fifth-order extrapolation at the inlet. So I switched back to the third-order extrapolation and tried the simulation again. I saw that the spikes remained unaffected. I have provided the images showing the density spikes observed with both extrapolation procedures.<br>
+                                    <img src="./Meeting_25/Attempt_5/Density_Spikes_Third_Order_Extrapolation.png" width="49%">
+                                    <img src="./Meeting_25/Attempt_5/Density_Spikes_Fifth_Order_Extrapolation.png" width="49%">
+
+                                    <br>
+                                    I realised this is happening for the following reason. The paper does say that the first point inside the obstacle must have the potential value same as its neighbouring point outside the obstacle. And this is the reason why we don't see the pedestrians moving away from the obstacle, but rather sliding tangentially by the wall, which is realistic. I failed to realise that the obstacle would also mean the walls that surround the domain. I can imagine why these spikes are occurring. At the inlet and at the corner, the velocity will be entirely in the Y direction, and thus, at the corners, the density from the boundary layers is plunging inwards, leading to a concentration of density at the corners, and thus we get those spikes.<br>
+                                    <center><img src="./Meeting_24/Attempt_5/Fix_3.png" width="80%"></center><br>
+                                </p>
+
+                                <p>
+                                    After applying the same potential remedy at the walls as well, and comign back to the fifth order extrapoaltion, I got the following results.<br>
+                                </p>
+
+                                <p>
+                                    After trying lots of different 
+                                </p>
+
+                            </details>
+
+                            <details>
+                                <summary>Draft 1</summary>
+                                Just to recall the strcture of the paper is as follows:
+                                <ol>
+                                    <li>Abstract</li>
+                                    <li>Background and Motivation</li>
+                                    <li>Introduction</li>
+                                    <li>
+                                        Theory and Governing Equations (<a target="_blank" href="../Paper_Draft/3_Governing_Equations/Governing_Equation_Final.md">Link</a>)
+                                        <ol>
+                                            <li>Homogenoues Crowd</li>
+                                            <li>Heterogenous Crowd</li>
+                                        </ol>
+                                    </li>
+                                    <li>
+                                        Numerical Method
+                                        <ol>
+                                            <li>5th Order WENO Advection Scheme</li>
+                                            <li>3rd Order Fast Sweep Scheme</li>
+                                            <li>3rd order TVD Runga Kutta Scheme</li>
+                                            <li>Boundary Condition</li>
+                                            <li>Convergence and Validation</li>
+                                        </ol>
+                                    </li>
+                                    <li>
+                                        Results
+                                        <ol>
+                                            <li>
+                                                Case A: Crowd flow around an obstacle
+                                                <ol>
+                                                    <li>Problem Description</li>
+                                                    <li>Results for Case A</li>
+                                                </ol>
+                                            </li>
+                                            <li>
+                                                Case B: Two Crowds intersecting perpendicularly
+                                                <ol>
+                                                    <li>Problem Description</li>
+                                                    <li>Results for Case B</li>
+                                                </ol>
+                                            </li>
+                                            <li>
+                                                Case C: Two Crowd exchanging through common doors
+                                                <ol>
+                                                    <li>Problem Description</li>
+                                                    <li>Results for Case C</li>
+                                                </ol>
+                                            </li>
+                                        </ol>
+                                    </li>
+                                </ol>
+
+                                
+                            </details>
+
+                        </section>
+                    </details>
+
                 <h2 class="sub-heading">Panic Effect</h2>
 
                 <details>
